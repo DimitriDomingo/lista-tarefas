@@ -1,0 +1,13 @@
+import sqlite3
+
+def criar_tabela_tarefas(caminho_banco):
+    conexao = sqlite3.connect(caminho_banco)
+    conexao.execute("""
+        CREATE TABLE IF NOT EXISTS tarefas (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            titulo TEXT NOT NULL,
+            feita INTEGER DEFAULT 0 CHECK ( feita IN (0, 1))
+        )
+    """)
+    conexao.commit()
+    conexao.close()
