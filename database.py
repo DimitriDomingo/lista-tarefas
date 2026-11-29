@@ -11,3 +11,11 @@ def criar_tabela_tarefas(caminho_banco):
     """)
     conexao.commit()
     conexao.close()
+
+def adicionar_tarefa(caminho_banco, titulo):
+    conexao = sqlite3.connect(caminho_banco)
+    cursor = conexao.execute("INSERT INTO tarefas (titulo) VALUES (?)", (titulo,))
+    novo_id = cursor.lastrowid
+    conexao.commit()
+    conexao.close()
+    return novo_id
