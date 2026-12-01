@@ -19,3 +19,10 @@ def adicionar_tarefa(caminho_banco, titulo):
     conexao.commit()
     conexao.close()
     return novo_id
+
+def listar_tarefas(caminho_banco):
+    conexao = sqlite3.connect(caminho_banco)
+    cursor = conexao.execute("SELECT (id, titulo, feita) FROM tarefas ORDER BY id")
+    linhas = cursor.fetchall()
+    conexao.close()
+    return linhas
