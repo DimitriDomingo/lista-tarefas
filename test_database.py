@@ -33,3 +33,13 @@ def test_mostrar_tarefas_vazio(tmp_path, capsys):
     mostrar_tarefas(caminho)
     saida = capsys.readouterr().out
     assert "Não tem tarefas!" in saida
+
+def test_mostrar_tarefas(tmp_path, capsys):
+    caminho = tmp_path / "teste.db"
+    criar_tabela_tarefas(caminho)
+    adicionar_tarefa(caminho, "Estudar")
+    adicionar_tarefa(caminho, "Jantar")
+    mostrar_tarefas(caminho)
+    saida = capsys.readouterr().out
+    assert "Estudar" in saida
+    assert "Jantar" in saida
