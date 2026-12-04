@@ -1,5 +1,5 @@
 import sqlite3
-from database import criar_tabela_tarefas, adicionar_tarefa, listar_tarefas
+from database import criar_tabela_tarefas, adicionar_tarefa, listar_tarefas, mostrar_tarefas
 
 def test_adicionar_tarefa_gera_ids(tmp_path):
     caminho = tmp_path / "teste.db"
@@ -26,3 +26,10 @@ def test_listar_tarefas(tmp_path):
     assert len(tarefas) == 2
     assert tarefas[0][1] == "Estudar"
     assert tarefas[1][1] == "Jantar"
+
+def test_mostrar_tarefas_vazio(tmp_path, capsys):
+    caminho = tmp_path / "teste.db"
+    criar_tabela_tarefas(caminho)
+    mostrar_tarefas(caminho)
+    saida = capsys.readouterr().out
+    assert "Não tem tarefas!" in saida
