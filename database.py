@@ -26,3 +26,17 @@ def listar_tarefas(caminho_banco):
     linhas = cursor.fetchall()
     conexao.close()
     return linhas
+
+def mostrar_tarefas(caminho_banco):
+    tarefas = listar_tarefas(caminho_banco)
+    if not tarefas:
+        print("Não tem tarefas!")
+        return False
+    for id_tarefa, titulo, feita in tarefas:
+        if feita:
+            marca = "[x]"
+        else:
+            marca = "[ ]"
+
+        print(f"id: {id_tarefa} titulo: {titulo} concluída: {marca}")
+        return True
