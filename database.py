@@ -36,7 +36,7 @@ def mostrar_tarefas(caminho_banco):
     if not tarefas:
         print("Não tem tarefas!")
         return
-    
+
     for id_tarefa, titulo, feita in tarefas:
         if feita:
             marca = "[x]"
@@ -49,6 +49,16 @@ def mostrar_tarefas(caminho_banco):
 def marcar_feita(caminho_banco, id_tarefa):
     conexao = sqlite3.connect(caminho_banco)
     cursor = conexao.execute("UPDATE tarefas SET feita = 1 WHERE id = ?", (id_tarefa,))
+    linhas = cursor.rowcount
+    conexao.commit()
+    conexao.close()
+
+    return linhas > 0
+
+
+def deletar_tarefa(caminho_banco, id_tarefa):
+    conexao = sqlite3.connect(caminho_banco)
+    cursor = conexao.execute("DELETE FROM tarefas WHERE id = ?", (id_tarefa,))
     linhas = cursor.rowcount
     conexao.commit()
     conexao.close()
