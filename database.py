@@ -53,7 +53,4 @@ def marcar_feita(caminho_banco, id_tarefa):
     conexao.commit()
     conexao.close()
 
-    if linhas:
-        return True
-    else:
-        return False
+    return linhas > 0
