@@ -5,6 +5,7 @@ from database import (
     listar_tarefas,
     mostrar_tarefas,
     marcar_feita,
+    deletar_tarefa,
 )
 
 
@@ -76,4 +77,27 @@ def test_marcar_feita_inexistente(tmp_path):
     tarefas = listar_tarefas(caminho)
     assert tarefas[0][2] == 0
     assert tarefas[1][2] == 0
+    assert resultado == False
+
+
+def test_deletar_tarefa_existente(tmp_path):
+    caminho = tmp_path / "teste.db"
+    criar_tabela_tarefas(caminho)
+    adicionar_tarefa(caminho, "Estudar")
+    adicionar_tarefa(caminho, "Jantar")
+    resultado = deletar_tarefa(caminho, 2)
+    tarefas = listar_tarefas(caminho)
+    assert len(tarefas) == 1
+    assert resultado == True
+    assert tarefas[0][1] == "Estudar"
+
+
+def test_deletar_tarefa_inexistente(tmp_path):
+    caminho = tmp_path / "teste.db"
+    criar_tabela_tarefas(caminho)
+    adicionar_tarefa(caminho, "Estudar")
+    adicionar_tarefa(caminho, "Jantar")
+    resultado = deletar_tarefa(caminho, 3)
+    tarefas = listar_tarefas(caminho)
+    assert len(tarefas) == 2
     assert resultado == False
