@@ -1,5 +1,6 @@
 import sqlite3
 
+
 def criar_tabela_tarefas(caminho_banco):
     conexao = sqlite3.connect(caminho_banco)
     conexao.execute("""
@@ -12,6 +13,7 @@ def criar_tabela_tarefas(caminho_banco):
     conexao.commit()
     conexao.close()
 
+
 def adicionar_tarefa(caminho_banco, titulo):
     conexao = sqlite3.connect(caminho_banco)
     cursor = conexao.execute("INSERT INTO tarefas (titulo) VALUES (?)", (titulo,))
@@ -20,6 +22,7 @@ def adicionar_tarefa(caminho_banco, titulo):
     conexao.close()
     return novo_id
 
+
 def listar_tarefas(caminho_banco):
     conexao = sqlite3.connect(caminho_banco)
     cursor = conexao.execute("SELECT id, titulo, feita FROM tarefas ORDER BY id")
@@ -27,12 +30,13 @@ def listar_tarefas(caminho_banco):
     conexao.close()
     return linhas
 
+
 def mostrar_tarefas(caminho_banco):
     tarefas = listar_tarefas(caminho_banco)
     if not tarefas:
         print("Não tem tarefas!")
         return
-
+    
     for id_tarefa, titulo, feita in tarefas:
         if feita:
             marca = "[x]"
@@ -40,3 +44,16 @@ def mostrar_tarefas(caminho_banco):
             marca = "[ ]"
 
         print(f"id: {id_tarefa} titulo: {titulo} concluída: {marca}")
+
+
+def marcar_feita(caminho_banco, id_tarefa):
+    conexao = sqlite3.connect(caminho_banco)
+    cursor = conexao.execute("UPDATE tarefas SET feita = 1 WHERE id = ?", (id_tarefa,))
+    linhas = cursor.rowcount
+    conexao.commit()
+    conexao.close()
+
+    if linhas:
+        return True
+    else:
+        return False
