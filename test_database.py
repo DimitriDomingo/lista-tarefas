@@ -1,5 +1,12 @@
 import sqlite3
-from database import criar_tabela_tarefas, adicionar_tarefa, listar_tarefas, mostrar_tarefas
+from database import (
+    criar_tabela_tarefas,
+    adicionar_tarefa,
+    listar_tarefas,
+    mostrar_tarefas,
+    marcar_feita,
+)
+
 
 def test_adicionar_tarefa_gera_ids(tmp_path):
     caminho = tmp_path / "teste.db"
@@ -17,6 +24,7 @@ def test_adicionar_tarefa_gera_ids(tmp_path):
     assert linhas[0][2] == 0
     assert linhas[1][2] == 0
 
+
 def test_listar_tarefas(tmp_path):
     caminho = tmp_path / "teste.db"
     criar_tabela_tarefas(caminho)
@@ -27,12 +35,14 @@ def test_listar_tarefas(tmp_path):
     assert tarefas[0][1] == "Estudar"
     assert tarefas[1][1] == "Jantar"
 
+
 def test_mostrar_tarefas_vazio(tmp_path, capsys):
     caminho = tmp_path / "teste.db"
     criar_tabela_tarefas(caminho)
     mostrar_tarefas(caminho)
     saida = capsys.readouterr().out
     assert "Não tem tarefas!" in saida
+
 
 def test_mostrar_tarefas(tmp_path, capsys):
     caminho = tmp_path / "teste.db"
@@ -43,3 +53,27 @@ def test_mostrar_tarefas(tmp_path, capsys):
     saida = capsys.readouterr().out
     assert "Estudar" in saida
     assert "Jantar" in saida
+
+
+def test_marcar_feita_existente(tmp_path):
+    caminho = tmp_path / "teste.db"
+    criar_tabela_tarefas(caminho)
+    adicionar_tarefa(caminho, "Estudar")
+    adicionar_tarefa(caminho, "Jantar")
+    resultado = marcar_feita(caminho, 1)
+    tarefas = listar_tarefas(caminho)
+    assert tarefas[0][2] == 1
+    assert tarefas[1][2] == 0
+    assert resultado == True
+
+
+def test_marcar_feita_inexistente(tmp_path):
+    caminho = tmp_path / "teste.db"
+    criar_tabela_tarefas(caminho)
+    adicionar_tarefa(caminho, "Estudar")
+    adicionar_tarefa(caminho, "Jantar")
+    resultado = marcar_feita(caminho, 3)
+    tarefas = listar_tarefas(caminho)
+    assert tarefas[0][2] == 0
+    assert tarefas[1][2] == 0
+    assert resultado == False
