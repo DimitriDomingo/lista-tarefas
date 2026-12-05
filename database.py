@@ -31,7 +31,8 @@ def mostrar_tarefas(caminho_banco):
     tarefas = listar_tarefas(caminho_banco)
     if not tarefas:
         print("Não tem tarefas!")
-        
+        return
+
     for id_tarefa, titulo, feita in tarefas:
         if feita:
             marca = "[x]"
